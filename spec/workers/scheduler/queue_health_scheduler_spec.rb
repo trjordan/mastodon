@@ -100,6 +100,37 @@ RSpec.describe Scheduler::QueueHealthScheduler do
       end
     end
 
+    context 'with pickup latency observations recorded by the middleware' do
+      before do
+        key = Mastodon::QueueLatencyMiddleware.observations_key('default')
+
+        RedisConnection.with do |redis|
+          redis.del(key)
+          redis.rpush(key, (1..100).map(&:to_f))
+        end
+      end
+
+      it 'records the p95 of the observations' do
+        subject.perform
+
+        expect(QueueHealthSample.for_queue('default').first.pickup_latency_p95).to eq 96.0
+      end
+
+      it 'drains the key so the next interval starts clean' do
+        subject.perform
+
+        remaining = RedisConnection.with { |redis| redis.llen(Mastodon::QueueLatencyMiddleware.observations_key('default')) }
+
+        expect(remaining).to eq 0
+      end
+
+      it 'records zero for a queue with no observations' do
+        subject.perform
+
+        expect(QueueHealthSample.for_queue('ingress').first.pickup_latency_p95).to eq 0.0
+      end
+    end
+
     context 'with samples outside the retention period' do
       before do
         Fabricate(:queue_health_sample, sampled_at: (QueueHealthSample::RETENTION_PERIOD + 1.day).ago)

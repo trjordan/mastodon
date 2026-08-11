@@ -8,6 +8,7 @@
 #  busy_workers      :integer          default(0), not null
 #  depth             :integer          default(0), not null
 #  latency           :float            default(0.0), not null
+#  pickup_latency_p95 :float           default(0.0), not null
 #  queue_name        :string           not null
 #  retry_backlog     :integer          default(0), not null
 #  sampled_at        :datetime         not null

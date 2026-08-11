@@ -749,14 +749,14 @@ en:
         busy: Busy
         depth: Depth
         latency: Latency
+        pickup_p95: Pickup p95
         queue: Queue
         retrying: Retrying
         scheduled: Scheduled
       current_state: Current state
-      default_queue_latency: Default queue latency
       dimension_value: "%{count} waiting, oldest %{latency}"
-      ingress_queue_latency: Ingress queue latency
       no_samples: No queue samples have been recorded yet. Check that Sidekiq is running the scheduler queue.
+      queue_latency: "%{queue} queue latency"
       sampled_at: Last sampled %{time}
       scheduled_job_lag: Scheduled job backlog
       title: Queue health

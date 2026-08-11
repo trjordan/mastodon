@@ -1035,6 +1035,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_08_10_143022) do
     t.integer "scheduled_backlog", default: 0, null: false
     t.integer "retry_backlog", default: 0, null: false
     t.integer "busy_workers", default: 0, null: false
+    t.float "pickup_latency_p95", default: 0.0, null: false
     t.datetime "sampled_at", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false

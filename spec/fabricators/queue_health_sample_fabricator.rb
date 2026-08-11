@@ -7,5 +7,6 @@ Fabricator(:queue_health_sample) do
   scheduled_backlog 0
   retry_backlog 0
   busy_workers 0
+  pickup_latency_p95 0.0
   sampled_at { Time.now.utc }
 end

@@ -9,6 +9,7 @@ class CreateQueueHealthSamples < ActiveRecord::Migration[8.1]
       t.integer :scheduled_backlog, null: false, default: 0
       t.integer :retry_backlog, null: false, default: 0
       t.integer :busy_workers, null: false, default: 0
+      t.float :pickup_latency_p95, null: false, default: 0.0
       t.datetime :sampled_at, null: false
 
       t.timestamps
