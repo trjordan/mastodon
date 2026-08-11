@@ -16,6 +16,9 @@ class Admin::Metrics::Measure
     instance_statuses: InstanceStatusesMeasure,
     instance_follows: InstanceFollowsMeasure,
     instance_followers: InstanceFollowersMeasure,
+    queue_latency: QueueLatencyMeasure,
+    queue_depth: QueueDepthMeasure,
+    scheduled_job_lag: ScheduledJobLagMeasure,
   }.freeze
 
   def self.retrieve(measure_keys, start_at, end_at, params)

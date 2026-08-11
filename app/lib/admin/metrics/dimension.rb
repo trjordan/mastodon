@@ -11,6 +11,7 @@ class Admin::Metrics::Dimension
     tag_languages: TagLanguagesDimension,
     instance_accounts: InstanceAccountsDimension,
     instance_languages: InstanceLanguagesDimension,
+    queue_backlog: QueueBacklogDimension,
   }.freeze
 
   def self.retrieve(dimension_keys, start_at, end_at, limit, params)

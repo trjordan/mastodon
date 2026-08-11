@@ -2,6 +2,7 @@
 
 require_relative '../../lib/mastodon/sidekiq_middleware'
 require_relative '../../lib/mastodon/worker_batch_middleware'
+require_relative '../../lib/mastodon/queue_latency_middleware'
 
 Sidekiq.configure_server do |config|
   config.redis = REDIS_CONFIGURATION.sidekiq
@@ -72,6 +73,7 @@ Sidekiq.configure_server do |config|
   end
 
   config.server_middleware do |chain|
+    chain.add Mastodon::QueueLatencyMiddleware
     chain.add Mastodon::SidekiqMiddleware
     chain.add SidekiqUniqueJobs::Middleware::Server
   end

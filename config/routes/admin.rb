@@ -2,6 +2,7 @@
 
 namespace :admin do
   get '/dashboard', to: 'dashboard#index'
+  get '/queue_health', to: 'queue_health#index'
 
   concern :batch do
     collection { post :batch }
