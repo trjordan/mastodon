@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_08_05_130216) do
+ActiveRecord::Schema[8.1].define(version: 2026_08_10_143022) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -1026,6 +1026,21 @@ ActiveRecord::Schema[8.1].define(version: 2026_08_05_130216) do
     t.bigint "preview_card_id", null: false
     t.bigint "status_id", null: false
     t.string "url"
+  end
+
+  create_table "queue_health_samples", force: :cascade do |t|
+    t.string "queue_name", null: false
+    t.integer "depth", default: 0, null: false
+    t.float "latency", default: 0.0, null: false
+    t.integer "scheduled_backlog", default: 0, null: false
+    t.integer "retry_backlog", default: 0, null: false
+    t.integer "busy_workers", default: 0, null: false
+    t.float "pickup_latency_p95", default: 0.0, null: false
+    t.datetime "sampled_at", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["queue_name", "sampled_at"], name: "index_queue_health_samples_on_queue_name_and_sampled_at"
+    t.index ["sampled_at"], name: "index_queue_health_samples_on_sampled_at"
   end
 
   create_table "quotes", id: :bigint, default: -> { "timestamp_id('quotes'::text)" }, force: :cascade do |t|

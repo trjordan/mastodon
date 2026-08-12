@@ -1,0 +1,70 @@
+- content_for :page_title do
+  = t('admin.queue_health.title')
+
+- content_for :heading_actions do
+  = date_range(@time_period)
+
+- if @newest_sample_at.blank?
+  .flash-message-stack
+    .flash-message.warning= t('admin.queue_health.no_samples')
+- elsif @backlogged_queues.any?
+  .flash-message-stack
+    .flash-message.warning= t('admin.queue_health.backlog_warning', queues: @backlogged_queues.map(&:queue_name).to_sentence)
+
+.dashboard
+  - @samples.each do |sample|
+    .dashboard__item
+      = react_admin_component :counter,
+                              end_at: @time_period.last,
+                              label: t('admin.queue_health.queue_latency', queue: sample.queue_name),
+                              measure: 'queue_latency',
+                              params: { queue_name: sample.queue_name },
+                              start_at: @time_period.first
+
+  .dashboard__item
+    = react_admin_component :counter,
+                            end_at: @time_period.last,
+                            label: t('admin.queue_health.scheduled_job_lag'),
+                            measure: 'scheduled_job_lag',
+                            start_at: @time_period.first
+
+  .dashboard__item.dashboard__item--span-double-column
+    = react_admin_component :dimension,
+                            dimension: 'queue_backlog',
+                            end_at: @time_period.last,
+                            label: t('admin.queue_health.backlog_by_queue'),
+                            limit: 10,
+                            start_at: @time_period.first
+
+%hr.spacer/
+
+%h3= t('admin.queue_health.current_state')
+
+- if @newest_sample_at.present?
+  %p.muted-hint= t('admin.queue_health.sampled_at', time: l(@newest_sample_at))
+
+.table-wrapper
+  %table.table
+    %thead
+      %tr
+        %th= t('admin.queue_health.columns.queue')
+        %th= t('admin.queue_health.columns.depth')
+        %th= t('admin.queue_health.columns.latency')
+        %th= t('admin.queue_health.columns.pickup_p95')
+        %th= t('admin.queue_health.columns.scheduled')
+        %th= t('admin.queue_health.columns.retrying')
+        %th= t('admin.queue_health.columns.busy')
+    %tbody
+      - @samples.each do |sample|
+        %tr{ class: sample.backlogged? ? 'negative-hint' : nil }
+          %td
+            %samp= sample.queue_name
+          %td= number_with_delimiter(sample.depth)
+          %td= ActiveSupport::Duration.build(sample.latency.round).inspect
+          %td= ActiveSupport::Duration.build(sample.pickup_latency_p95.round).inspect
+          %td= number_with_delimiter(sample.scheduled_backlog)
+          %td= number_with_delimiter(sample.retry_backlog)
+          %td= number_with_delimiter(sample.busy_workers)
+      - if @samples.empty?
+        %tr
+          %td.muted-hint{ colspan: 7 }= t('admin.queue_health.no_samples')

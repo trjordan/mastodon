@@ -1,5 +1,5 @@
 ---
-:concurrency: <%= ENV.fetch('SIDEKIQ_CONCURRENCY', 5) %>
+:concurrency: <%= ENV.fetch('SIDEKIQ_CONCURRENCY', 25) %>
 :queues:
   - [default, 8]
   - [push, 6]
@@ -47,6 +47,10 @@
     pghero_scheduler:
       cron: '0 0 * * *'
       class: Scheduler::PgheroScheduler
+      queue: scheduler
+    queue_health_scheduler:
+      interval: 1 minute
+      class: Scheduler::QueueHealthScheduler
       queue: scheduler
     instance_refresh_scheduler:
       cron: '0 * * * *'

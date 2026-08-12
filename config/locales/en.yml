@@ -742,6 +742,24 @@ en:
       reset: Reset
       search: Search
       title: IP rules
+    queue_health:
+      backlog_by_queue: Backlog by queue
+      backlog_warning: 'The following queues are running behind: %{queues}'
+      columns:
+        busy: Busy
+        depth: Depth
+        latency: Latency
+        pickup_p95: Pickup p95
+        queue: Queue
+        retrying: Retrying
+        scheduled: Scheduled
+      current_state: Current state
+      dimension_value: "%{count} waiting, oldest %{latency}"
+      no_samples: No queue samples have been recorded yet. Check that Sidekiq is running the scheduler queue.
+      queue_latency: "%{queue} queue latency"
+      sampled_at: Last sampled %{time}
+      scheduled_job_lag: Scheduled job backlog
+      title: Queue health
     relationships:
       title: "%{acct}'s relationships"
     relays:
@@ -1096,6 +1114,9 @@ en:
       elasticsearch_version_check:
         message_html: 'Incompatible Elasticsearch version: %{value}'
         version_comparison: Elasticsearch %{running_version} is running while %{required_version} is required
+      queue_backlog_check:
+        action: Review queue health
+        message_html: The %{value} queue(s) have been running behind for several minutes. Recurring maintenance work may not be keeping up.
       rules_check:
         action: Manage server rules
         message_html: You haven't defined any server rules.
