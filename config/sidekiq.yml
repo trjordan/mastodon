@@ -1,13 +1,12 @@
 ---
 :concurrency: <%= ENV.fetch('SIDEKIQ_CONCURRENCY', 25) %>
 :queues:
-  - [scheduler, 10]
-  - [maintenance, 9]
-  - [default, 5]
-  - [push, 4]
+  - [default, 8]
+  - [push, 6]
+  - [ingress, 4]
   - [mailers, 2]
-  - [ingress, 2]
   - [pull]
+  - [scheduler]
   - [fasp]
 
 :scheduler:
@@ -28,11 +27,11 @@
     indexing_scheduler:
       interval: 1 minute
       class: Scheduler::IndexingScheduler
-      queue: maintenance
+      queue: scheduler
     vacuum_scheduler:
       cron: '<%= Random.rand(0..59) %> <%= Random.rand(3..5) %> * * *'
       class: Scheduler::VacuumScheduler
-      queue: maintenance
+      queue: scheduler
     follow_recommendations_scheduler:
       cron: '<%= Random.rand(0..59) %> <%= Random.rand(6..9) %> * * *'
       class: Scheduler::FollowRecommendationsScheduler
@@ -48,11 +47,11 @@
     pghero_scheduler:
       cron: '0 0 * * *'
       class: Scheduler::PgheroScheduler
-      queue: maintenance
+      queue: scheduler
     queue_health_scheduler:
       interval: 1 minute
       class: Scheduler::QueueHealthScheduler
-      queue: maintenance
+      queue: scheduler
     instance_refresh_scheduler:
       cron: '0 * * * *'
       class: Scheduler::InstanceRefreshScheduler

@@ -3,7 +3,7 @@
 module Admin
   class QueueHealthController < BaseController
     def index
-      authorize :dashboard, :index?
+      authorize :queue_health, :index?
 
       @samples = QueueHealthSample.latest_per_queue.to_a
       @backlogged_queues = @samples.select(&:backlogged?)
